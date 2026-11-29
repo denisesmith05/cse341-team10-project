@@ -26,6 +26,12 @@ const scheduleSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+    month: {
+      type: Number,
+      required: false,
+      min: 1,
+      max: 12,
+    }
   },
   {
     timestamps: true,

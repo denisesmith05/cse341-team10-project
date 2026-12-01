@@ -38,6 +38,6 @@ const scheduleSchema = new mongoose.Schema(
   }
 );
 
-const schedule = mongoose.model('Schedule', scheduleSchema);
+const Schedule = mongoose.model('Schedule', scheduleSchema);
 
-export default schedule;
+export default Schedule;

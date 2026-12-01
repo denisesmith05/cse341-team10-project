@@ -1,7 +1,11 @@
-import schedule from "./schemas/schedules"; 
+import Schedule from "./schemas/schedules"; 
 
 const getSchedulesByTripId = async (tripId, month) => {
-    return schedule.find({ tripId, month }).lean();
+    const query = { tripId };
+    if (month) {
+        query.month = month;
+    }
+    return Schedule.find(query).lean();
 };
 
 export { getSchedulesByTripId };

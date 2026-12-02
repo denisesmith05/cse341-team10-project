@@ -1,4 +1,4 @@
-import Schedule from "./schemas/schedules"; 
+import Schedule from "./schemas/schedules.js"; 
 
 const getSchedulesByTripId = async (tripId, month) => {
     const query = { tripId };

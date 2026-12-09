@@ -209,6 +209,9 @@ const options = {
                         },
                         pagination: {
                             $ref: '#/components/schemas/TrainPagination',
+                        },
+                    },
+                },
 
                 TicketClass: {
                     type: 'object',

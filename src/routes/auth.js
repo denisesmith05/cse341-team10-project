@@ -17,6 +17,8 @@ router.get('/login', (req, res) => {
 
     const message = req.query.registered
         ? 'Your account was created successfully. Please log in.'
+        : req.query.accountDeleted
+            ? 'Your account was deleted successfully.'
         : req.query.loggedOut
             ? 'You have been logged out successfully.'
             : null;

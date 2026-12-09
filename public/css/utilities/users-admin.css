@@ -1,0 +1,93 @@
+.user-admin-hero {
+    padding: var(--space-2xl) var(--space-lg);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(125deg, #f4f7ff 0%, #dce6ff 55%, #cedbff 100%);
+    border: 1px solid #b8c7ef;
+
+    h1 {
+        margin: 0 0 var(--space-sm);
+        color: var(--clr-text-primary);
+        font-size: var(--font-size-3xl);
+    }
+
+    p {
+        margin: 0;
+        max-width: 70ch;
+        color: var(--clr-text-secondary);
+    }
+}
+
+.user-admin-catalog {
+    .user-admin-state {
+        margin-bottom: var(--space-md);
+        color: var(--clr-text-secondary);
+    }
+
+    .user-admin-error,
+    .user-form-error {
+        color: #8f1f1f;
+    }
+
+    .users-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    .user-card {
+        padding: var(--space-lg);
+        border: 1px solid #b7c4e8;
+        border-radius: var(--radius-lg);
+        background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+        box-shadow: var(--shadow-sm);
+
+        .user-card-header {
+            margin-bottom: var(--space-md);
+
+            h2 {
+                margin: 0;
+                color: var(--clr-text-primary);
+                font-size: var(--font-size-xl);
+            }
+
+            p {
+                margin: var(--space-xs) 0 0;
+                color: var(--clr-text-secondary);
+            }
+        }
+
+        .user-edit-form {
+            display: grid;
+            gap: var(--space-md);
+
+            label {
+                display: grid;
+                gap: var(--space-xs);
+                color: var(--clr-text-primary);
+            }
+
+            input {
+                width: 100%;
+                padding: var(--space-sm);
+                border: 1px solid #b7c4e8;
+                border-radius: var(--radius-sm);
+            }
+        }
+
+        .user-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .user-form-error {
+            margin: 0;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    .user-admin-catalog .users-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

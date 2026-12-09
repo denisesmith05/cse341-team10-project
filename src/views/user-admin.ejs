@@ -1,0 +1,50 @@
+<%- include('./partials/header') %>
+
+<section class="user-admin-hero">
+    <h1>User Admin</h1>
+    <p>View and update your account information<% if (user.role === 'admin') { %> or manage all users<% } %>.</p>
+</section>
+
+<section class="user-admin-catalog" aria-live="polite">
+    <p class="user-admin-state" id="users-loading">Loading users...</p>
+    <p class="user-admin-state user-admin-error" id="users-error" role="alert" hidden></p>
+    <p class="user-admin-state" id="users-empty" hidden>No users found.</p>
+    <p class="user-admin-state" id="users-notice" role="status" hidden></p>
+    <div class="users-grid" id="users-list"></div>
+
+    <template id="user-card-template">
+        <article class="user-card">
+            <header class="user-card-header">
+                <h2 data-field="heading"></h2>
+                <p>Role: <span data-field="role"></span></p>
+            </header>
+            <form class="user-edit-form">
+                <label>
+                    Name
+                    <input type="text" name="name" autocomplete="name" required>
+                </label>
+                <label>
+                    Username
+                    <input type="text" name="username" autocomplete="username" required minlength="3" maxlength="30">
+                </label>
+                <label>
+                    Email
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <label>
+                    New password
+                    <input type="password" name="password" autocomplete="new-password" minlength="8">
+                </label>
+                <p class="user-form-error" data-field="error" role="alert" hidden></p>
+                <div class="user-card-actions">
+                    <button type="submit">Save changes</button>
+                    <button type="button" class="user-delete-button">Delete user</button>
+                </div>
+            </form>
+        </article>
+    </template>
+</section>
+
+<script src="/js/users-admin.js"></script>
+
+<%- include('./partials/footer') %>

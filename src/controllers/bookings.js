@@ -465,10 +465,14 @@ const bookingConfirmationPage = async (req, res, next) => {
 // Admin page
 
 const bookingsAdminPage = (req, res) => {
+  const isCurrentUserAdmin = isAdmin(req.user);
+
   return res.render("bookings", {
-    title: "Bookings Admin",
-    heading: "Bookings Admin",
-    description: "Every booking made on the Kizuna Rail network.",
+    title: isCurrentUserAdmin ? "Bookings Admin" : "My Bookings",
+    heading: isCurrentUserAdmin ? "Bookings Admin" : "My Bookings",
+    description: isCurrentUserAdmin
+      ? "Every booking made on the Kizuna Rail network."
+      : "Bookings where you are one of the passengers.",
   });
 };
 

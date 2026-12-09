@@ -4,6 +4,7 @@ import { trainsPage } from "./trains.js";
 import railTripsRouter from "./trips.js";
 import { bookingsAdminPage } from "../controllers/bookings.js";
 import { requirePageLogin, requirePageRole } from "../middleware/auth.js";
+import { getTripsAdminPage } from "../controllers/trips.js";
 
 const router = Router();
 
@@ -27,6 +28,16 @@ router.get("/user-admin", requirePageLogin, (req, res) => {
   });
 });
 
+router.get("/dashboard", requirePageLogin, (req, res) => {
+  if (req.user.role === "admin") {
+    return res.redirect("/admin");
+  }
+
+  return res.render("dashboard", {
+    title: "User Dashboard",
+  });
+});
+
 // About page
 router.get("/about", aboutPage);
 
@@ -36,12 +47,10 @@ router.get("/trains", trainsPage);
 // Trips pages
 router.use("/trips", railTripsRouter);
 
-// Bookings admin page - administrators only
-router.get(
-  "/bookings-admin",
-  requirePageRole("admin"),
-  bookingsAdminPage
-);
+// Protected bookings page
+router.get("/bookings-admin", requirePageLogin, bookingsAdminPage);
+
+router.get("/trips-admin", requirePageRole("admin"), getTripsAdminPage);
 
 // Test 500 error page
 router.get("/500", testErrorPage);

@@ -4,7 +4,7 @@ import {
   updateBookingHandler,
   deleteBookingHandler,
 } from "../controllers/bookings.js";
-import { requireApiRole } from "../middleware/auth.js";
+import { requireApiLogin } from "../middleware/auth.js";
 
 const router = Router();
 
@@ -112,7 +112,7 @@ const router = Router();
  *       500:
  *         description: Internal server error.
  */
-router.get("/", requireApiRole("admin"), getAllBookings);
+router.get("/", requireApiLogin, getAllBookings);
 
 /**
  * @swagger
@@ -183,7 +183,7 @@ router.get("/", requireApiRole("admin"), getAllBookings);
  *       500:
  *         description: Internal server error.
  */
-router.put("/:id", requireApiRole("admin"), updateBookingHandler);
+router.put("/:id", requireApiLogin, updateBookingHandler);
 
 /**
  * @swagger
@@ -211,6 +211,6 @@ router.put("/:id", requireApiRole("admin"), updateBookingHandler);
  *       500:
  *         description: Internal server error.
  */
-router.delete("/:id", requireApiRole("admin"), deleteBookingHandler);
+router.delete("/:id", requireApiLogin, deleteBookingHandler);
 
 export default router;

@@ -3,7 +3,11 @@ import { Router } from 'express';
 import {
     getAllTripsHandler,
     getTripByIdHandler,
+    getStationsHandler,
+    updateTripHandler,
+    deleteTripHandler,
 } from '../controllers/trips.js';
+import { requireApiRole } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -94,5 +98,11 @@ router.get('/', getAllTripsHandler);
  *         description: Internal server error.
  */
 router.get('/:id', getTripByIdHandler);
+
+// Protected trip administration
+router.get('/stations/all', getStationsHandler);
+router.patch('/:id', requireApiRole('admin'), updateTripHandler);
+router.put('/:id', requireApiRole('admin'), updateTripHandler);
+router.delete('/:id', requireApiRole('admin'), deleteTripHandler);
 
 export default router;
